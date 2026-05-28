@@ -3,7 +3,7 @@
 
 @section('content')
 <div class="form-card">
-    <h1>✏️ Edit Announcement</h1>
+    <h1>Edit Announcement</h1>
 
     <form method="POST" action="{{ route('admin.announcements.update', $announcement) }}">
         @csrf

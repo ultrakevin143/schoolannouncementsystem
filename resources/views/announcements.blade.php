@@ -40,7 +40,6 @@
 
     @if ($announcements->isEmpty())
         <div class="empty-state">
-            <div class="icon">📭</div>
             <h3>No Announcements Found</h3>
             <p>There are no announcements matching your criteria at the moment.</p>
         </div>

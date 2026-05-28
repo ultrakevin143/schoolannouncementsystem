@@ -3,7 +3,7 @@
 
 @section('content')
 <div class="form-card" style="max-width: 480px; margin: 3rem auto;">
-    <h1 style="text-align: center; margin-bottom: 2rem;">🔑 Administrative Login</h1>
+    <h1 style="text-align: center; margin-bottom: 2rem;">Administrative Login</h1>
 
     <form method="POST" action="{{ route('login') }}">
         @csrf

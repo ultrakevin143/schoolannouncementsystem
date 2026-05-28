@@ -21,26 +21,39 @@
                 </div>
             </a>
             <ul class="navbar-nav">
-                <li><a href="{{ route('announcements.index') }}" class="{{ request()->routeIs('announcements.*') ? 'active' : '' }}">📋 Announcements</a></li>
+                <li><a href="{{ route('announcements.index') }}" class="{{ request()->routeIs('announcements.*') ? 'active' : '' }}">Announcements</a></li>
                 @auth
-                    <li><a href="{{ route('admin.announcements.index') }}" class="{{ request()->routeIs('admin.*') ? 'active' : '' }}">⚙️ Admin</a></li>
+                    <li><a href="{{ route('admin.announcements.index') }}" class="{{ request()->routeIs('admin.*') ? 'active' : '' }}">Admin</a></li>
                     <li style="display: flex; align-items: center; gap: 0.75rem; margin-left: 0.5rem;">
-                        <span style="color: white; opacity: 0.85; font-size: 0.9rem;">👤 {{ Auth::user()->name }}</span>
+                        <span style="color: white; opacity: 0.85; font-size: 0.9rem;">{{ Auth::user()->name }}</span>
                         <form method="POST" action="{{ route('logout') }}" style="display: inline;">
                             @csrf
-                            <button type="submit" style="background: transparent; border: 1px solid rgba(255,255,255,0.4); color: white; padding: 0.3rem 0.6rem; border-radius: 4px; font-size: 0.8rem; cursor: pointer; transition: all 0.2s;">🚪 Logout</button>
+                            <button type="submit" style="background: transparent; border: 1px solid rgba(255,255,255,0.4); color: white; padding: 0.3rem 0.6rem; border-radius: 4px; font-size: 0.8rem; cursor: pointer; transition: all 0.2s;">Logout</button>
                         </form>
                     </li>
                 @else
-                    <li><a href="{{ route('login') }}" class="{{ request()->routeIs('login') ? 'active' : '' }}">🔑 Login</a></li>
+                    <li><a href="{{ route('login') }}" class="{{ request()->routeIs('login') ? 'active' : '' }}">Login</a></li>
                 @endauth
             </ul>
         </div>
     </nav>
     @if (session('success'))
-        <div class="container">
-            <div class="alert alert-success" style="margin-top:1.5rem;">✅ {{ session('success') }}</div>
+        <div class="container" id="toast-container">
+            <div class="alert alert-success" style="margin-top:1.5rem; background:#16a34a; color:white; padding:12px; border-radius:8px; text-align:center;">
+                {{ session('success') }}
+            </div>
         </div>
+        <script>
+            // Automatically hide the notification after 3 seconds
+            setTimeout(function() {
+                let toast = document.getElementById('toast-container');
+                if(toast) {
+                    toast.style.transition = 'opacity 0.5s ease';
+                    toast.style.opacity = '0';
+                    setTimeout(() => toast.remove(), 500); // Remove from DOM after fade out
+                }
+            }, 3000);
+        </script>
     @endif
     @yield('content')
     <footer class="footer">

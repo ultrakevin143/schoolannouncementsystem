@@ -19,7 +19,7 @@ class AnnouncementFactory extends Factory
      */
     public function definition(): array
     {
-        $categories = ['General', 'Academic', 'Sports', 'Events', 'Emergency', 'Administration'];
+        $categories = ['General', 'Academic', 'Sports', 'Events', 'Emergency', 'Administration',];
         $priorities = ['low', 'normal', 'high', 'urgent'];
 
         return [

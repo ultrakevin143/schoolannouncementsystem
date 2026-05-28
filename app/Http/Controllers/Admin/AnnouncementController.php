@@ -8,9 +8,6 @@ use Illuminate\Http\Request;
 
 class AnnouncementController extends Controller
 {
-    /**
-     * Display a listing of all announcements (admin).
-     */
     public function index()
     {
         $announcements = Announcement::orderByDesc('date')->paginate(15);
@@ -18,17 +15,11 @@ class AnnouncementController extends Controller
         return view('admin.announcements.index', compact('announcements'));
     }
 
-    /**
-     * Show the form for creating a new announcement.
-     */
     public function create()
     {
         return view('admin.announcements.create');
     }
 
-    /**
-     * Store a newly created announcement in storage.
-     */
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -48,17 +39,11 @@ class AnnouncementController extends Controller
             ->with('success', 'Announcement published successfully!');
     }
 
-    /**
-     * Show the form for editing the specified announcement.
-     */
     public function edit(Announcement $announcement)
     {
         return view('admin.announcements.edit', compact('announcement'));
     }
 
-    /**
-     * Update the specified announcement in storage.
-     */
     public function update(Request $request, Announcement $announcement)
     {
         $validated = $request->validate([
@@ -78,9 +63,6 @@ class AnnouncementController extends Controller
             ->with('success', 'Announcement updated successfully!');
     }
 
-    /**
-     * Remove the specified announcement from storage.
-     */
     public function destroy(Announcement $announcement)
     {
         $announcement->delete();

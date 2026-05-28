@@ -4,15 +4,14 @@
 @section('content')
 <div class="container">
     <div class="admin-header">
-        <h1>⚙️ Manage Announcements</h1>
-        <a href="{{ route('admin.announcements.create') }}" class="btn btn-primary">+ New Announcement</a>
+        <h1>Manage Announcements</h1>
+        <a href="{{ route('admin.announcements.create') }}" class="btn btn-primary">New Announcement</a>
     </div>
 
     @if ($announcements->isEmpty())
         <div class="empty-state">
-            <div class="icon">📭</div>
             <h3>No Announcements Yet</h3>
-            <p>Click "+ New Announcement" to create your first one.</p>
+            <p>Click "New Announcement" to create your first one.</p>
         </div>
     @else
         <div class="admin-list">
@@ -29,12 +28,12 @@
                             <div class="admin-card-meta">
                                 <span class="badge badge-category">{{ $ann->category }}</span>
                                 <span class="badge badge-priority-{{ $ann->priority }}">{{ ucfirst($ann->priority) }}</span>
-                                <span class="admin-card-date">📅 {{ $ann->date->format('M d, Y') }}</span>
+                                <span class="admin-card-date">{{ $ann->date->format('M d, Y') }}</span>
                             </div>
                         </div>
                         <div class="admin-card-actions">
-                            <a href="{{ route('admin.announcements.edit', $ann) }}" class="btn btn-secondary btn-sm">✏️ Edit</a>
-                            <button type="button" class="btn btn-danger btn-sm" onclick="showDeleteModal({{ $ann->id }})">🗑️ Delete</button>
+                            <a href="{{ route('admin.announcements.edit', $ann) }}" class="btn btn-secondary btn-sm">Edit</a>
+                            <button type="button" class="btn btn-danger btn-sm" onclick="showDeleteModal({{ $ann->id }})">Delete</button>
                         </div>
                     </div>
                 </div>
@@ -50,7 +49,7 @@
 <!-- Delete Confirmation Modal -->
 <div class="modal-overlay" id="deleteModal" style="display:none;">
     <div class="modal-box">
-        <div class="modal-icon">⚠️</div>
+
         <h3>Delete Announcement?</h3>
         <p>This action cannot be undone. The announcement will be permanently removed from the database.</p>
         <div class="modal-actions">
@@ -58,7 +57,7 @@
             <form id="deleteForm" method="POST" action="" style="margin:0;">
                 @csrf
                 @method('DELETE')
-                <button type="submit" class="btn btn-danger">🗑️ Yes, Delete</button>
+                <button type="submit" class="btn btn-danger">Yes, Delete</button>
             </form>
         </div>
     </div>

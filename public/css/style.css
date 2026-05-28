@@ -566,11 +566,6 @@ select:focus,
     padding: 4rem 2rem;
 }
 
-.empty-state .icon {
-    font-size: 3rem;
-    margin-bottom: 1rem;
-}
-
 .empty-state h3 {
     font-size: 1.2rem;
     color: var(--text-primary);
@@ -814,11 +809,6 @@ textarea.form-control {
     animation: slideUp 0.25s ease-out;
 }
 
-.modal-icon {
-    font-size: 2.5rem;
-    margin-bottom: 0.75rem;
-}
-
 .modal-box h3 {
     font-size: 1.25rem;
     font-weight: 700;
@@ -911,6 +901,7 @@ textarea.form-control {
 @media (max-width: 768px) {
     .hero-bg {
         min-height: 240px;
+        padding: 2rem 1rem;
     }
 
     .hero-bg .hero-content h1 {
@@ -947,11 +938,13 @@ textarea.form-control {
     .admin-card-body {
         flex-direction: column;
         align-items: flex-start;
+        padding: 1rem 1.25rem;
     }
 
     .admin-card-actions {
         width: 100%;
         justify-content: flex-end;
+        gap: 6px;
     }
 
     .article-header h1 {
@@ -960,5 +953,213 @@ textarea.form-control {
 
     .navbar-brand .brand-text .brand-name {
         font-size: 0.85rem;
+    }
+
+    .navbar-brand .brand-text .brand-sub {
+        font-size: 0.6rem;
+    }
+
+    .navbar-nav {
+        gap: 4px;
+    }
+
+    .navbar-nav a {
+        padding: 6px 12px;
+        font-size: 0.75rem;
+    }
+
+    .navbar {
+        padding: 0 1rem;
+    }
+
+    .container {
+        padding: 0 1rem;
+    }
+
+    .btn {
+        padding: 8px 16px;
+        font-size: 0.8rem;
+    }
+
+    .btn-sm {
+        padding: 5px 10px;
+        font-size: 0.75rem;
+    }
+
+    .admin-card-title {
+        font-size: 1rem;
+    }
+
+    .form-card {
+        padding: 1.5rem;
+    }
+
+    .modal-box {
+        max-width: 90%;
+        padding: 1.5rem;
+    }
+
+    .announcement-card {
+        margin: 0;
+    }
+}
+
+/* Extra small screens */
+@media (max-width: 480px) {
+    .navbar-inner {
+        height: 60px;
+        flex-wrap: wrap;
+    }
+
+    .navbar-brand {
+        gap: 8px;
+    }
+
+    .navbar-brand img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .navbar-brand .brand-text .brand-name {
+        font-size: 0.75rem;
+    }
+
+    .navbar-brand .brand-text .brand-sub {
+        font-size: 0.55rem;
+    }
+
+    .navbar-nav {
+        flex-wrap: wrap;
+        gap: 2px;
+        justify-content: flex-end;
+    }
+
+    .navbar-nav li {
+        flex: 0 1 auto;
+    }
+
+    .navbar-nav a {
+        padding: 4px 8px;
+        font-size: 0.7rem;
+        white-space: nowrap;
+    }
+
+    .hero-bg .hero-content h1 {
+        font-size: 1.25rem;
+    }
+
+    .hero-bg {
+        min-height: 200px;
+        padding: 1.5rem 1rem;
+    }
+
+    .hero-bg .hero-content p {
+        font-size: 0.9rem;
+    }
+
+    .page-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .admin-header {
+        padding: 1.5rem 0;
+        gap: 10px;
+    }
+
+    .admin-header h1 {
+        font-size: 1.3rem;
+    }
+
+    .btn {
+        padding: 6px 12px;
+        font-size: 0.75rem;
+        gap: 4px;
+    }
+
+    .btn-sm {
+        padding: 4px 8px;
+        font-size: 0.7rem;
+    }
+
+    .admin-card-body {
+        padding: 0.9rem 1rem;
+        gap: 0.8rem;
+    }
+
+    .admin-card-actions {
+        gap: 4px;
+        flex-wrap: wrap;
+    }
+
+    .admin-card-title {
+        font-size: 0.95rem;
+    }
+
+    .admin-card-meta {
+        gap: 6px;
+    }
+
+    .badge {
+        padding: 2px 8px;
+        font-size: 0.65rem;
+    }
+
+    .article-header h1 {
+        font-size: 1.25rem;
+    }
+
+    .article-body {
+        padding: 1.5rem;
+    }
+
+    .form-card {
+        padding: 1.25rem;
+        margin: 1rem auto 2rem;
+    }
+
+    .form-card h1 {
+        font-size: 1.25rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.25rem;
+    }
+
+    .form-control {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
+
+    .modal-box {
+        max-width: 95%;
+        padding: 1.25rem;
+    }
+
+    .modal-box h3 {
+        font-size: 1.1rem;
+    }
+
+    .modal-actions {
+        gap: 8px;
+        flex-direction: column;
+    }
+
+    .modal-actions button,
+    .modal-actions .btn {
+        width: 100%;
+    }
+
+    .empty-state {
+        padding: 2rem 1rem;
+    }
+
+    .article-container {
+        padding: 2rem 1rem 3rem;
+    }
+
+    .article-back {
+        margin-bottom: 1.5rem;
+        font-size: 0.8rem;
     }
 }
